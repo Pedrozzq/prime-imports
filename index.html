@@ -168,7 +168,7 @@ input,select{font:inherit}
 /* borda dourada giratória (usada pelo cartão da promoção no hero) */
 @property --bn-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes bnBorda{to{--bn-ang:360deg}}
-/* ---------- Black November: faixa minimalista das páginas de catálogo ---------- */
+/* ---------- Natal Prime: faixa minimalista das páginas de catálogo ---------- */
 .bn{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 36px;padding:14px 20px;
   border:1px solid rgba(217,179,108,.4);background:#0a0a0a;color:#fdf8ef}
 .bn__marca{display:flex;align-items:baseline;gap:12px}
@@ -514,7 +514,7 @@ input,select{font:inherit}
 .promo-dica__tag{display:block;margin-bottom:3px;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro)}
 .promo-dica__selo{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--ouro);color:var(--breu);font-weight:700;font-size:15px}
 @keyframes promoPulso{0%,100%{box-shadow:0 0 0 0 rgba(217,179,108,0)}50%{box-shadow:0 0 0 4px rgba(217,179,108,.18)}}
-/* "BLACK NOVEMBER" com brilho dourado correndo pelas letras */
+/* "NATAL PRIME" com brilho dourado correndo pelas letras */
 .promo-dica__tag{width:max-content;background:linear-gradient(100deg,var(--ouro) 0%,var(--ouro) 38%,#fff6dc 50%,var(--ouro) 62%,var(--ouro) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:promoBrilho 2.6s linear infinite}
 @keyframes promoBrilho{from{background-position:100% 0}to{background-position:-150% 0}}
 .promo-dica__selo{animation:promoSelo 2.6s ease-in-out infinite}
@@ -659,7 +659,7 @@ input,select{font:inherit}
       <li class="avisos__item avisos__item--promo">
         <a href="#/inicio" class="avisos__promo">
           <span class="promo-dica__selo" aria-hidden="true">%</span>
-          <span class="promo-dica__tag">Black November</span>
+          <span class="promo-dica__tag">Natal Prime</span>
           <span>Leve <b>3</b>: o de menor valor com <b>50% OFF</b> · Leve <b>5</b>: o de menor valor sai <b>de graça</b></span>
         </a>
       </li>
@@ -1232,11 +1232,11 @@ function remover(chave){
 const totalSacola = () => estado.carrinho.reduce((s,i) => s + i.preco*i.qtd, 0);
 const pecasSacola = () => estado.carrinho.reduce((s,i) => s + i.qtd, 0);
 
-/* ---------- Promoção Black November: leve 3 / leve 5 ----------
+/* ---------- Promoção Natal Prime: leve 3 / leve 5 ----------
    ESPELHO de api/_lib/promocoes.js (quem cobra é o servidor). Unidades do mais caro ao
    mais barato, em grupos de 5: grupo de 5 → o mais barato de graça; sobra de 3 ou 4 →
    o mais barato pela metade. Se mudar lá, mude aqui. */
-const PROMO_DECANTS = { aCada:3, gratisCom:5, percentual:50, rotulo:"Black November" };
+const PROMO_DECANTS = { aCada:3, gratisCom:5, percentual:50, rotulo:"Natal Prime" };
 const itensPromoSacola = () => estado.carrinho.reduce((s,i) => s + i.qtd, 0);
 /** Desconto da promoção por item da sacola: { chave: reais }. */
 function descontoPorItem(){
@@ -1499,6 +1499,8 @@ function pintarCarrinho(){
 /* ============================================================
    5. CARTÃO DE PRODUTO
    ============================================================ */
+// frasco fechado: não mostra a medida ("Eau de Parfum 100 ml" → "Eau de Parfum"); decants seguem com 5/10/15 ml
+const subSemMl = s => String(s || "").replace(/\s*\d+(?:[.,]\d+)?\s*ml\b/gi, "").trim();
 function cartaoProduto(p, virado = false){
   const fav = estado.favoritos.has(p.id);
   const desconto = p.precoAntigo ? Math.round((1 - p.preco/p.precoAntigo)*100) : 0;
@@ -1513,7 +1515,7 @@ function cartaoProduto(p, virado = false){
     </div>
     <div class="produto__info">
       <h3 class="produto__nome">${p.nome}</h3>
-      <p class="produto__sub">${p.sub}</p>
+      <p class="produto__sub">${subSemMl(p.sub)}</p>
       ${p.precoAntigo ? `<p class="produto__antigo">${dinheiro(p.precoAntigo)}</p>` : ""}
       <p class="produto__preco">${dinheiro(p.preco)}</p>
       <p class="produto__parcela">${parcela(p.preco)}</p>
@@ -1574,7 +1576,7 @@ function pintarProduto(){
     <div class="modal__corpo">
       <span class="modal__marca">${p.marca} · ${p.familia}</span>
       <h2 class="modal__nome">${p.nome}</h2>
-      <span class="produto__sub">${p.sub}</span>
+      <span class="produto__sub">${subSemMl(p.sub)}</span>
       <div class="opcoes" role="group" aria-label="Escolha o tamanho">
         ${p.tamanhos.map((s,i) => `<button class="opcao ${i === tamanhoAtual ? "ativa" : ""}" type="button" data-tam="${i}">${s.ml}</button>`).join("")}
       </div>
@@ -1692,7 +1694,7 @@ function vistaInicio(){
           </div>
           <div class="hero__promo">
             <div class="hero__promo-topo">
-              <span class="promo-dica__tag">Black November</span>
+              <span class="promo-dica__tag">Natal Prime</span>
               <span class="promo-dica__selo" aria-hidden="true">%</span>
             </div>
             <p class="hero__promo-titulo">Leve mais, <em>pague menos</em></p>
@@ -1820,9 +1822,9 @@ function vistaCatalogo(){
 
   <section class="secao" style="padding-top:0">
     <div class="env">
-      <div class="bn" role="note" aria-label="Black November: leve 3 e o de menor valor sai com 50% OFF; leve 5 e o de menor valor sai de graça">
+      <div class="bn" role="note" aria-label="Natal Prime: leve 3 e o de menor valor sai com 50% OFF; leve 5 e o de menor valor sai de graça">
         <div class="bn__marca">
-          <p class="bn__titulo">Black <em>November</em></p><span class="bn__pre">Só em novembro</span>
+          <p class="bn__titulo">Natal <em>Prime</em></p><span class="bn__pre">Só neste Natal</span>
         </div>
         <div class="bn__niveis">
           <div class="bn__nivel"><span class="bn__txt">Leve 3<small>o 3º sai pela metade</small></span><span class="bn__oferta">50% OFF</span></div>

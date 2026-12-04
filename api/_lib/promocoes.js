@@ -6,7 +6,7 @@
  * catálogo. Se mudar a regra aqui, espelhe em descontoPorItem() do index.html
  * e em getPromo() de js/checkout.js (usados só para o cliente ver o desconto).
  *
- * Black November — duas promoções que não se somam no mesmo grupo (qualquer item:
+ * Natal Prime — duas promoções que não se somam no mesmo grupo (qualquer item:
  * frasco, decant, cosmético ou body splash, contando a quantidade de cada um).
  * As unidades são ordenadas do mais caro para o mais barato e agrupadas de 5 em 5:
  *   - leve 5 (grupo completo de 5): o mais barato sai de graça;
@@ -20,7 +20,7 @@ export const PROMO_DECANTS = {
     aCada: 3,          // a partir de 3: o mais barato com `percentual` de desconto
     gratisCom: 5,      // com 5: o mais barato de graça
     percentual: 50,
-    rotulo: 'Black November — leve 3, o de menor valor sai pela metade; ou leve 5, o de menor valor sai de graça'
+    rotulo: 'Natal Prime — leve 3, o de menor valor sai pela metade; ou leve 5, o de menor valor sai de graça'
 };
 
 /** Centavos evitam erro de ponto flutuante. */
@@ -50,7 +50,7 @@ export function descontosDasUnidades(unidades) {
 }
 
 /**
- * Desconto (R$) da promoção Black November para itens já validados pelo catálogo.
+ * Desconto (R$) da promoção Natal Prime para itens já validados pelo catálogo.
  * (O nome descontoDecants ficou da primeira versão da promoção, que valia só para decants.)
  *
  * @param {Array<{id:string, price:number, qty:number}>} itens

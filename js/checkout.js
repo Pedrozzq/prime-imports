@@ -82,7 +82,7 @@
     }
 
     /**
-     * Promoção Black November — espelho de api/_lib/promocoes.js, só para exibição.
+     * Promoção Natal Prime — espelho de api/_lib/promocoes.js, só para exibição.
      * Unidades do mais caro ao mais barato, em grupos de 5: grupo de 5 → o mais barato
      * de graça; sobra de 3 ou 4 → o mais barato pela metade.
      */
@@ -152,7 +152,7 @@
             }
             if (promo) {
                 linhas += '<div class="flex justify-between items-center gap-4 text-sm py-1 text-green-400">' +
-                        '<span>Black November (leve 3 / leve 5)</span>' +
+                        '<span>Natal Prime (leve 3 / leve 5)</span>' +
                         '<span class="whitespace-nowrap">-' + formatBRL(promo) + '</span>' +
                     '</div>';
             }
